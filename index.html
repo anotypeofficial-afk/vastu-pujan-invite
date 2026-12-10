@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vastu Pujan Invitation</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;500;600&family=Noto+Serif+Gujarati:wght@500;700&family=Hind+Vadodara:wght@400;500;600&display=swap">
 <style>
 :root{--wine:#6e1f2f;--gold:#c49a4a;--gold2:#e6c978;--ivory:#fbf6ee;--blush:#f6dfd8;--ink:#4a3a36;color-scheme:light;
---pf:'Playfair Display',Georgia,serif;--mn:'Montserrat',system-ui,sans-serif}
+--pf:'Playfair Display','Noto Serif Gujarati',Georgia,serif;--mn:'Montserrat','Hind Vadodara',system-ui,sans-serif}
+html[lang=gu] [data-l=en],html[lang=en] [data-l=gu]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--ivory)}
 body{font-family:var(--mn);color:var(--ink);overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -17,13 +18,19 @@ body.lock{overflow:hidden;height:100%}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,var(--blush),transparent 55%),radial-gradient(circle at 90% 90%,var(--blush),transparent 50%),var(--ivory)}
 h1,h2,h3{font-family:var(--pf);color:var(--wine);font-weight:700}
 .tiny{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+html[lang=gu] .tiny,html[lang=gu] .hint,html[lang=gu] .btn,html[lang=gu] .cd span{letter-spacing:.02em;text-transform:none}
+html[lang=gu] .tiny{font-size:12px}html[lang=gu] .btn{font-size:14px}html[lang=gu] .sm{font-size:14px}html[lang=gu] .card p{font-size:14px}
+/* LANGUAGE TOGGLE */
+.lang{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:70;display:flex;padding:3px;border-radius:30px;background:rgba(255,255,255,.85);border:1px solid var(--gold2);box-shadow:0 4px 12px rgba(110,31,47,.15)}
+.lang button{border:0;background:transparent;color:var(--wine);font:600 12px var(--mn);padding:7px 12px;border-radius:30px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--wine);color:#fff}
 /* GATE */
 #gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:linear-gradient(#f9e7e0,#f3d3cb);perspective:1300px;transition:opacity 1s ease .2s}
 #gate.done{opacity:0;pointer-events:none}
 .toran{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;height:64px;background:radial-gradient(circle at 12px 14px,#f5a623 9px,transparent 10px) 0 0/26px 30px repeat-x,radial-gradient(circle at 25px 34px,#e67e22 9px,transparent 10px) 0 0/26px 44px repeat-x;filter:drop-shadow(0 4px 4px rgba(0,0,0,.15));transform-origin:top;animation:sway 4s ease-in-out infinite alternate}
 @keyframes sway{to{transform:rotate(.8deg)}}
 .frame{position:relative;width:76vw;max-width:330px;height:60vh;max-height:520px;transition:transform 2.2s ease-in .3s;border:8px solid #5a3317;border-bottom-width:0;border-radius:150px 150px 0 0/90px 90px 0 0;background:radial-gradient(ellipse at 50% 65%,#fff6c9,#f5c864 55%,#e9a23b);box-shadow:0 20px 40px rgba(110,31,47,.3)}
-.frame .inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--pf);color:var(--wine);text-align:center;font-size:15px;padding:0 20px;overflow:hidden;border-radius:140px 140px 0 0/80px 80px 0 0}
+.frame .inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--pf);color:var(--wine);text-align:center;font-size:17px;padding:0 20px;overflow:hidden;border-radius:140px 140px 0 0/80px 80px 0 0}
 .door{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(90deg,#7a4524,#a8683a 50%,#7a4524);transition:transform 2.4s cubic-bezier(.5,0,.2,1);box-shadow:inset 0 0 0 3px #5a3317;backface-visibility:hidden}
 .door::before{content:"";position:absolute;inset:14px 12px;border:2px solid var(--gold2);border-radius:6px;background:repeating-linear-gradient(0deg,transparent 0 40px,rgba(0,0,0,.08) 40px 42px)}
 .door.l{left:0;transform-origin:left center;border-radius:140px 0 0 0/80px 0 0 0}
@@ -99,8 +106,8 @@ section{padding:56px 22px;text-align:center}
 .names{font-size:clamp(36px,12vw,52px);min-height:1.2em}
 #n1{font-size:clamp(44px,15vw,64px);letter-spacing:.02em}
 #n2{font-size:clamp(30px,9vw,42px);font-weight:500;font-style:italic;color:#9c3047;letter-spacing:.06em}
+html[lang=gu] #n2{font-style:normal;letter-spacing:0}
 .sm{font-size:12px;line-height:1.6;color:#7b6760}
-.amp{font:italic 28px var(--pf);color:var(--gold)}
 .arrow{margin-top:14px;color:var(--gold);font-size:22px;animation:bob 1.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
 .rv{opacity:0;transform:translateY(14px);filter:blur(5px);transition:opacity .9s ease,transform .9s ease,filter .9s ease}
@@ -117,32 +124,34 @@ section{padding:56px 22px;text-align:center}
 .cd{display:flex;justify-content:center;gap:12px;margin:18px 0}
 .cd div{min-width:58px;padding:10px 4px;border-radius:12px;background:#fff;border:1px solid var(--gold2)}
 .cd b{display:block;font:700 22px var(--pf);color:var(--wine)}.cd span{font-size:9px;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+html[lang=gu] .cd span{font-size:12px}
 .btn{display:inline-block;padding:13px 26px;border-radius:30px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);font:600 12px var(--mn);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .btn.f{background:var(--wine);color:#fff}
 /* CAROUSEL */
-.car{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc(50vw - min(72vw,300px)/2) 22px;width:100vw;margin:0 0 0 calc(50% - 50vw);scrollbar-width:none;perspective:900px;cursor:grab}
+.car{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 22px;width:100vw;margin:0 0 0 calc(50% - 50vw);scrollbar-width:none;perspective:900px;cursor:grab}
+.car::before,.car::after{content:"";flex:0 0 calc((100% - min(72vw,300px))/2 - 14px)}
 .car::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(72vw,300px);scroll-snap-align:center;scroll-snap-stop:always;border-radius:22px;padding:30px 16px 20px;background:linear-gradient(var(--c),#fff 70%);box-shadow:0 12px 26px rgba(110,31,47,.15);user-select:none;-webkit-user-select:none;will-change:transform}
+.card{flex:0 0 min(72vw,300px);scroll-snap-align:center;scroll-snap-stop:always;border-radius:22px;padding:30px 16px 20px;background:linear-gradient(var(--c),#fff 70%);box-shadow:0 12px 26px rgba(110,31,47,.15);user-select:none;-webkit-user-select:none;will-change:transform;text-align:center}
 .car.drag{scroll-snap-type:none;cursor:grabbing}
 .ar{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--wine);background:#fff;color:var(--wine);font:600 18px var(--mn);cursor:pointer;line-height:1}
 .card .ic{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 3px 8px rgba(0,0,0,.12);animation:bob 2.4s ease-in-out infinite}
 .card h3{font-size:22px;margin:8px 0 6px}
 .card p{font-size:12px;line-height:1.7}
-.dc{margin-top:14px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 10px;text-align:left;font-size:11px;font-weight:600}
-.dc i{width:22px;height:22px;border-radius:6px;background:var(--s)}
 .dots{display:flex;justify-content:center;gap:7px}.dots u{width:7px;height:7px;border-radius:50%;background:#e0cfc0}.dots u.on{background:var(--wine)}
-/* RECEPTION-LIKE FEATURE CARD */
+/* FEATURE CARD */
 .wine{background:radial-gradient(circle at 50% 0,#8b2a40,var(--wine));border-radius:26px;padding:38px 22px;color:var(--gold2);box-shadow:0 18px 36px rgba(110,31,47,.35)}
 .wine h2{color:var(--gold2);font-size:30px;margin:10px 0}
 .wine p{font-size:13px;line-height:1.8;color:#f7e9c8}
+html[lang=gu] .wine p{font-size:15px}
 .map{margin:18px 0;border-radius:20px;overflow:hidden;background:#efe6d6;border:1px solid var(--gold2);display:block;text-decoration:none;color:inherit}
 .map svg{display:block;width:100%}
 .map .lbl{padding:12px;font-size:12px;background:#fff}
-.route{stroke-dasharray:6 7;animation:dash 1.5s linear infinite}@keyframes dash{to{stroke-dashoffset:-26}}
+html[lang=gu] .map .lbl{font-size:14px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 </style>
 </head>
 <body class="lock">
+<div class="lang" role="group" aria-label="Language"><button id="lgu" aria-pressed="true">ગુજરાતી</button><button id="len" aria-pressed="false">English</button></div>
 <div id="bg" aria-hidden="true">
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="mand" fill="none" stroke="#c49a4a" stroke-width="1.2"><circle r="96"/><circle r="62" stroke-dasharray="3 5"/><circle r="22"/>
@@ -160,63 +169,63 @@ section{padding:56px 22px;text-align:center}
 <div id="gate">
   <div class="toran"></div>
   <div class="frame" id="frame">
-    <div class="inner">Shubh Griha Pravesh<br>शुभ गृह प्रवेश</div>
+    <div class="inner"><span data-l="gu">શુભ ગૃહપ્રવેશ</span><span data-l="en">Shubh Griha Pravesh</span></div>
     <div class="door l"><b>ॐ</b><i></i></div>
     <div class="door r"><b>ॐ</b><i></i></div>
   </div>
-  <div class="hint">Tap the door to open</div>
+  <div class="hint"><span data-l="gu">દરવાજો ખોલવા સ્પર્શ કરો</span><span data-l="en">Tap the door to open</span></div>
 </div>
 
 <div id="pg"></div>
 <main>
 <section class="hero">
   <div class="medal">ॐ</div>
-  <p class="tiny">Together with their families</p>
+  <p class="tiny"><span data-l="gu">પરિવારજનો સાથે</span><span data-l="en">Together with their families</span></p>
   <h1 class="names" id="n1"></h1>
   <h1 class="names" id="n2"></h1>
-  <p class="sm rv">Mr. Prashant Tikarye &amp; Mrs. Shital Tikarye<br>with Nirav &amp; Tanishq</p>
-  <p class="sm rv" style="font-style:italic;max-width:260px">request the pleasure of your presence at the Vastu Pujan &amp; Griha Pravesh of their new home</p>
+  <p class="sm rv"><span data-l="gu">શ્રી Prashant Tikarye તથા શ્રીમતી Shital Tikarye<br>Nirav અને Tanishq સાથે</span><span data-l="en">Mr. Prashant Tikarye &amp; Mrs. Shital Tikarye<br>with Nirav &amp; Tanishq</span></p>
+  <p class="sm rv" style="font-style:italic;max-width:280px"><span data-l="gu" style="font-style:normal">તેમના નવા ઘરના વાસ્તુ પૂજન અને ગૃહપ્રવેશ પ્રસંગે આપને સહપરિવાર પધારવા ભાવભર્યું આમંત્રણ પાઠવે છે</span><span data-l="en">request the pleasure of your presence at the Vastu Pujan &amp; Griha Pravesh of their new home</span></p>
   <div class="arrow">⌄</div>
 </section>
 
 <section>
   <div class="dv rv" style="margin-bottom:30px"><i></i><svg class="ico" viewBox="-14 -14 28 28"><use href="#swa"/></svg><b>ॐ</b><svg class="ico" viewBox="-14 -14 28 28"><use href="#swa"/></svg><i></i></div>
-  <p class="tiny rv">Save the date</p>
-  <h2 class="rv" style="margin:6px 0 24px;font-size:30px">Pull to Reveal</h2>
+  <p class="tiny rv"><span data-l="gu">શુભ તારીખ</span><span data-l="en">Save the date</span></p>
+  <h2 class="rv" style="margin:6px 0 24px;font-size:30px"><span data-l="gu">ખેંચીને જુઓ</span><span data-l="en">Pull to Reveal</span></h2>
   <div class="rod"></div>
   <div class="paper" id="paper">
-    <p class="tiny">Thursday</p>
-    <div class="big">17</div>
-    <h3>December</h3>
-    <p class="sm">2026 · Pujan at 9:00 am<br>Plot No. 24, Shyam Bungalows, Dindoli</p>
+    <p class="tiny"><span data-l="gu">ગુરુવાર</span><span data-l="en">Thursday</span></p>
+    <div class="big"><span data-l="gu">૧૭</span><span data-l="en">17</span></div>
+    <h3><span data-l="gu">ડિસેમ્બર</span><span data-l="en">December</span></h3>
+    <p class="sm"><span data-l="gu">૨૦૨૬ · પૂજન સવારે ૯:૦૦ વાગ્યે<br>પ્લોટ નં. ૨૪, શ્યામ બંગલોઝ, ડિંડોલી</span><span data-l="en">2026 · Pujan at 9:00 am<br>Plot No. 24, Shyam Bungalows, Dindoli</span></p>
   </div>
   <div class="rod" id="rod2" style="margin-top:0"></div>
   <div class="tassel" id="tassel"><div class="cord"></div><div class="tuft"></div><svg class="finger" id="finger" viewBox="0 0 32 32" width="28" height="28"><path d="M12 14V6a2 2 0 0 1 4 0v8h1.5a2 2 0 0 1 2 2 2 2 0 0 1 2 2 2 2 0 0 1 2 2v3c0 3-2 6-6 6h-3c-3 0-5-2-6-4l-3-5a2 2 0 0 1 3-2l2 2z" fill="#fff" stroke="#6e1f2f" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-  <p class="sm" id="drag">Drag the tassel down</p>
+  <p class="sm" id="drag"><span data-l="gu">ફૂમતું નીચે ખેંચો</span><span data-l="en">Drag the tassel down</span></p>
   <div class="cd rv" id="cd"></div>
-  <a class="btn f" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Vastu+Pujan+%26+Griha+Pravesh&dates=20261217T033000Z/20261217T080000Z&details=Tikarye+Family+Vastu+Pujan&location=Plot+No.+24%2C+Shyam+Bungalows%2C+Dindoli%2C+Surat">Add to calendar</a>
+  <a class="btn f" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Vastu+Pujan+%26+Griha+Pravesh&dates=20261217T023000Z/20261217T150000Z&details=Tikarye+Family+Vastu+Pujan&location=Plot+No.+24%2C+Shyam+Bungalows%2C+Dindoli%2C+Surat"><span data-l="gu">કૅલેન્ડરમાં ઉમેરો</span><span data-l="en">Add to calendar</span></a>
 </section>
 <section>
-  <p class="tiny rv">Shubh Aarambh</p>
-  <h2 class="rv" style="margin:6px 0 14px;font-size:28px">Rangoli</h2>
+  <p class="tiny rv"><span data-l="gu">શુભ આરંભ</span><span data-l="en">Shubh Aarambh</span></p>
+  <h2 class="rv" style="margin:6px 0 14px;font-size:28px"><span data-l="gu">રંગોળી</span><span data-l="en">Rangoli</span></h2>
   <svg id="rgs" class="dsv rg" viewBox="-110 -110 220 220"><g id="rgg"></g></svg>
 </section>
 
 <section>
-  <p class="tiny rv">Pujan ceremonies</p>
-  <h2 class="rv" style="margin:6px 0 10px;font-size:30px">Festivities</h2>
+  <p class="tiny rv"><span data-l="gu">પૂજનવિધિઓ</span><span data-l="en">Pujan ceremonies</span></p>
+  <h2 class="rv" style="margin:6px 0 10px;font-size:30px"><span data-l="gu">મંગલ પ્રસંગો</span><span data-l="en">Festivities</span></h2>
   <div class="car" id="car">
-    <div class="card" style="--c:#f3e6c9;--s:#d9bf86"><div class="ic"><svg viewBox="0 0 40 56"><use href="#diya"/></svg></div><p class="tiny">Thu · 17 Dec · 8:00 am</p><h3>Ganesh Sthapana</h3><p>Shyam Bungalows, Living Room</p><div class="dc"><i></i>Traditional wear</div></div>
-    <div class="card" style="--c:#fde48a;--s:#f2b705"><div class="ic"><svg viewBox="0 0 32 32"><path d="M4 22h24l-3 7H7z" fill="#a8683a"/><path class="fl" d="M16 3c3 5 8 8 6 14-1 3-4 5-6 5s-5-2-6-5c-2-6 3-8 6-14z" fill="#f08a24"/><path class="fl" d="M16 12c2 3 4 4 3 8-1 2-2 2-3 2s-2 0-3-2c-1-4 1-5 3-8z" fill="#ffd45e"/></svg></div><p class="tiny">Thu · 17 Dec · 9:00 am</p><h3>Vastu Havan</h3><p>Shyam Bungalows, Pooja Room</p><div class="dc"><i></i>Wear yellow or saffron</div></div>
-    <div class="card" style="--c:#f8c8b0;--s:#e67e22"><div class="ic"><svg viewBox="0 0 32 32"><path d="M3 15L16 4l13 11" fill="none" stroke="#6e1f2f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 14v14h18V14" fill="#f8d9c4" stroke="#6e1f2f" stroke-width="2"/><path d="M13 28v-9a3 3 0 0 1 6 0v9z" fill="#c49a4a"/></svg></div><p class="tiny">Thu · 17 Dec · 11:00 am</p><h3>Griha Pravesh</h3><p>Main Entrance, Shyam Bungalows</p><div class="dc"><i></i>Festive orange &amp; gold</div></div>
-    <div class="card" style="--c:#e4d3ee;--s:#a05fb8"><div class="ic"><svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="12" fill="#e6c978" stroke="#c49a4a" stroke-width="2"/><circle cx="11" cy="14" r="3.5" fill="#e67e22"/><circle cx="21" cy="14" r="3.5" fill="#7bb661"/><circle cx="16" cy="22" r="3.5" fill="#f4e2b6"/></svg></div><p class="tiny">Thu · 17 Dec · 1:00 pm</p><h3>Mahaprasad</h3><p>Terrace Garden, Shyam Bungalows</p><div class="dc"><i></i>Come as you are</div></div>
+    <div class="card" style="--c:#f3e6c9;--s:#d9bf86"><div class="ic"><svg viewBox="0 0 40 56"><use href="#diya"/></svg></div><p class="tiny"><span data-l="gu">ગુરુવાર · ૧૭ ડિસેમ્બર · સવારે ૮:૦૦ થી ૮:૩૦</span><span data-l="en">Thu · 17 Dec · 8:00–8:30 am</span></p><h3><span data-l="gu">ગણેશ સ્થાપના</span><span data-l="en">Ganesh Sthapana</span></h3><p><span data-l="gu">શ્યામ બંગલોઝ, બેઠકખંડ</span><span data-l="en">Shyam Bungalows, Living Room</span></p></div>
+    <div class="card" style="--c:#fde48a;--s:#f2b705"><div class="ic"><svg viewBox="0 0 32 32"><path d="M4 22h24l-3 7H7z" fill="#a8683a"/><path class="fl" d="M16 3c3 5 8 8 6 14-1 3-4 5-6 5s-5-2-6-5c-2-6 3-8 6-14z" fill="#f08a24"/><path class="fl" d="M16 12c2 3 4 4 3 8-1 2-2 2-3 2s-2 0-3-2c-1-4 1-5 3-8z" fill="#ffd45e"/></svg></div><p class="tiny"><span data-l="gu">ગુરુવાર · ૧૭ ડિસેમ્બર</span><span data-l="en">Thu · 17 Dec</span></p><h3><span data-l="gu">વાસ્તુ હવન</span><span data-l="en">Vastu Havan</span></h3><p><span data-l="gu">શ્યામ બંગલોઝ, પૂજાખંડ</span><span data-l="en">Shyam Bungalows, Pooja Room</span></p></div>
+    <div class="card" style="--c:#f8c8b0;--s:#e67e22"><div class="ic"><svg viewBox="0 0 32 32"><path d="M3 15L16 4l13 11" fill="none" stroke="#6e1f2f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 14v14h18V14" fill="#f8d9c4" stroke="#6e1f2f" stroke-width="2"/><path d="M13 28v-9a3 3 0 0 1 6 0v9z" fill="#c49a4a"/></svg></div><p class="tiny"><span data-l="gu">ગુરુવાર · ૧૭ ડિસેમ્બર</span><span data-l="en">Thu · 17 Dec</span></p><h3><span data-l="gu">ગૃહપ્રવેશ</span><span data-l="en">Griha Pravesh</span></h3><p><span data-l="gu">મુખ્ય પ્રવેશદ્વાર, શ્યામ બંગલોઝ</span><span data-l="en">Main Entrance, Shyam Bungalows</span></p></div>
+    <div class="card" style="--c:#e4d3ee;--s:#a05fb8"><div class="ic"><svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="12" fill="#e6c978" stroke="#c49a4a" stroke-width="2"/><circle cx="11" cy="14" r="3.5" fill="#e67e22"/><circle cx="21" cy="14" r="3.5" fill="#7bb661"/><circle cx="16" cy="22" r="3.5" fill="#f4e2b6"/></svg></div><p class="tiny"><span data-l="gu">ગુરુવાર · ૧૭ ડિસેમ્બર · સાંજે ૭:૩૦</span><span data-l="en">Thu · 17 Dec · 7:30 pm</span></p><h3><span data-l="gu">મહાપ્રસાદ</span><span data-l="en">Mahaprasad</span></h3><p><span data-l="gu">અગાશીનો બગીચો, શ્યામ બંગલોઝ</span><span data-l="en">Terrace Garden, Shyam Bungalows</span></p></div>
   </div>
   <div class="row" style="align-items:center;gap:16px"><button class="ar" id="prv" aria-label="Previous">‹</button><div class="dots" id="dots"><u class="on"></u><u></u><u></u><u></u></div><button class="ar" id="nxt" aria-label="Next">›</button></div>
 </section>
-<div class="dv sl rv"><i></i><b>शुभ</b><svg class="ico" viewBox="-14 -14 28 28"><use href="#swa"/></svg><b>लाभ</b><i></i></div>
+<div class="dv sl rv"><i></i><b><span data-l="gu">શુભ</span><span data-l="en">शुभ</span></b><svg class="ico" viewBox="-14 -14 28 28"><use href="#swa"/></svg><b><span data-l="gu">લાભ</span><span data-l="en">लाभ</span></b><i></i></div>
 <section>
-  <p class="tiny rv">Mangal Kalash</p>
-  <h2 class="rv" style="margin:6px 0 10px;font-size:28px">Shubh Aarambh</h2>
+  <p class="tiny rv"><span data-l="gu">મંગલ કળશ</span><span data-l="en">Mangal Kalash</span></p>
+  <h2 class="rv" style="margin:6px 0 10px;font-size:28px"><span data-l="gu">શુભ આરંભ</span><span data-l="en">Shubh Aarambh</span></h2>
   <div class="kal rv" style="width:min(100%,250px);margin:0 auto"><svg viewBox="0 0 200 270" style="display:block;width:100%"><defs><radialGradient id="gg"><stop offset="0" stop-color="#ffd980" stop-opacity=".9"/><stop offset="1" stop-color="#ffd980" stop-opacity="0"/></radialGradient><linearGradient id="ptg" x1="0" x2="1"><stop offset="0" stop-color="#a85a1c"/><stop offset=".5" stop-color="#e0903a"/><stop offset="1" stop-color="#a85a1c"/></linearGradient></defs>
 <g class="fm"><circle class="gl" cx="100" cy="62" r="58" fill="url(#gg)"/></g>
 <g transform="translate(100 124) rotate(-66)"><g class="lf" style="--d:.1s"><path d="M0 0C-14 -20-12 -44 0 -62C12 -44 14 -20 0 0Z" fill="#2f7a3b"/><path d="M0 0V-52" stroke="#1f5c2c" stroke-width="1"/></g></g>
@@ -233,30 +242,30 @@ section{padding:56px 22px;text-align:center}
 
 <section>
   <div class="wine rv">
-    <p class="tiny" style="color:#e6c978">You are invited to</p>
-    <h2>Vastu Pujan &amp; Griha Pravesh</h2>
-    <p>Thursday, 17 December 2026<br>9:00 am onwards · Followed by Mahaprasad<br>Plot No. 24, Shyam Bungalows, Dindoli, Surat</p>
-    <p style="margin-top:12px">✦ Your blessings are the best gift ✦</p>
+    <p class="tiny" style="color:#e6c978"><span data-l="gu">આપને સાદર આમંત્રણ</span><span data-l="en">You are invited to</span></p>
+    <h2><span data-l="gu">વાસ્તુ પૂજન અને ગૃહપ્રવેશ</span><span data-l="en">Vastu Pujan &amp; Griha Pravesh</span></h2>
+    <p><span data-l="gu">ગુરુવાર, ૧૭ ડિસેમ્બર ૨૦૨૬<br>સવારે ૯:૦૦ વાગ્યાથી · સાંજે ૭:૩૦ વાગ્યે મહાપ્રસાદ<br>પ્લોટ નં. ૨૪, શ્યામ બંગલોઝ, ડિંડોલી, સુરત</span><span data-l="en">Thursday, 17 December 2026<br>9:00 am onwards · Mahaprasad at 7:30 pm<br>Plot No. 24, Shyam Bungalows, Dindoli, Surat</span></p>
+    <p style="margin-top:12px"><span data-l="gu">✦ આપના આશીર્વાદ એ જ અમારી શ્રેષ્ઠ ભેટ ✦</span><span data-l="en">✦ Your blessings are the best gift ✦</span></p>
   </div>
 </section>
 
 <section>
   <div class="dv rv" style="margin-bottom:26px"><i></i><svg class="ico" viewBox="-14 -14 28 28"><use href="#swa"/></svg><b>ॐ</b><svg class="ico" viewBox="-14 -14 28 28"><use href="#swa"/></svg><i></i></div>
-  <p class="tiny rv">Location</p>
-  <h2 class="rv" style="margin:6px 0">How to Reach</h2>
+  <p class="tiny rv"><span data-l="gu">સ્થળ</span><span data-l="en">Location</span></p>
+  <h2 class="rv" style="margin:6px 0"><span data-l="gu">કેવી રીતે પહોંચશો</span><span data-l="en">How to Reach</span></h2>
   <a class="map rv" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=21.1415875,72.8643508">
     <svg id="msvg" viewBox="0 0 320 170"><rect width="320" height="170" fill="#efe6d6"/><ellipse cx="80" cy="50" rx="46" ry="22" fill="#cfe3e0"/><path d="M0 130H320M120 0V170M215 0V170M0 62H320" stroke="#fff" stroke-width="7"/><g id="blds" fill="#e1cfb3"><rect x="132" y="72" width="30" height="30" rx="3"/><rect x="170" y="68" width="34" height="38" rx="3"/><rect x="228" y="76" width="30" height="36" rx="3"/><rect x="40" y="76" width="34" height="38" rx="3"/><rect x="132" y="138" width="40" height="24" rx="3"/><rect x="228" y="138" width="50" height="24" rx="3"/><rect x="132" y="8" width="30" height="42" rx="3"/><rect x="228" y="8" width="26" height="40" rx="3"/></g><path d="M30 140 C90 140 100 100 150 100 S230 70 260 62" fill="none" stroke="#d9c3a8" stroke-width="5" stroke-linecap="round"/><path id="rt2" d="M30 140 C90 140 100 100 150 100 S230 70 260 62" fill="none" stroke="#6e1f2f" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="140" r="5" fill="#6e1f2f"/><g id="rip"><circle cx="260" cy="62" r="8" fill="none" stroke="#6e1f2f" stroke-width="1.5"/><circle cx="260" cy="62" r="8" fill="none" stroke="#6e1f2f" stroke-width="1.5" style="animation-delay:-1s"/></g><g id="pin"><path d="M260 28a14 14 0 0 1 14 14c0 11-14 24-14 24s-14-13-14-24a14 14 0 0 1 14-14z" fill="#6e1f2f"/><circle cx="260" cy="42" r="5" fill="#fff"/></g><g id="cdot"><circle r="9" fill="rgba(196,154,74,.35)"/><circle r="5.5" fill="#c49a4a" stroke="#fff" stroke-width="2"/></g></svg>
-    <div class="lbl"><b>Plot No. 24, Shyam Bungalows</b><br>Dindoli, Surat<br><span style="color:#c49a4a">Tap to open in Maps</span></div>
+    <div class="lbl"><span data-l="gu"><b>પ્લોટ નં. ૨૪, શ્યામ બંગલોઝ</b><br>ડિંડોલી, સુરત<br><span style="color:#c49a4a">નકશામાં ખોલવા સ્પર્શ કરો</span></span><span data-l="en"><b>Plot No. 24, Shyam Bungalows</b><br>Dindoli, Surat<br><span style="color:#c49a4a">Tap to open in Maps</span></span></div>
   </a>
   <div class="row">
-    <a class="btn f" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=21.1415875,72.8643508">Get directions</a>
-    <button class="btn" id="copy">Copy address</button>
+    <a class="btn f" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=21.1415875,72.8643508"><span data-l="gu">રસ્તો જુઓ</span><span data-l="en">Get directions</span></a>
+    <button class="btn" id="copy"></button>
   </div>
 </section>
 
 <section>
-  <p class="tiny rv">Naya Ghar</p>
-  <h2 class="rv" style="margin:6px 0 10px;font-size:28px">Griha Pravesh</h2>
+  <p class="tiny rv"><span data-l="gu">નવું ઘર</span><span data-l="en">Naya Ghar</span></p>
+  <h2 class="rv" style="margin:6px 0 10px;font-size:28px"><span data-l="gu">ગૃહપ્રવેશ</span><span data-l="en">Griha Pravesh</span></h2>
   <svg id="hs" class="dsv" viewBox="0 0 300 290" style="width:min(100%,360px)">
   <path class="dw" pathLength="1" style="--a:0;--l:.12;stroke:#c49a4a" d="M20 235H280"/>
   <path class="fd" style="--a:.15;--l:.25;fill:#fff4de" d="M55 235V120H245V235Z"/>
@@ -272,12 +281,16 @@ section{padding:56px 22px;text-align:center}
   <text class="svt fd gw" style="--a:.62;--l:.1;fill:#e6c978" x="150" y="108" text-anchor="middle" font-size="24">ॐ</text>
   <g class="fd gw" style="--a:.64;--l:.1;color:#e6c978" transform="translate(112 100) scale(.6)"><use href="#swa"/></g>
   <g class="fd gw" style="--a:.64;--l:.1;color:#e6c978" transform="translate(188 100) scale(.6)"><use href="#swa"/></g>
-  <text class="svt fd gw" style="--a:.74;--l:.1;fill:#6e1f2f" x="90" y="218" text-anchor="middle" font-size="15">शुभ</text>
-  <text class="svt fd gw" style="--a:.76;--l:.1;fill:#6e1f2f" x="210" y="218" text-anchor="middle" font-size="15">लाभ</text>
+  <text data-l="gu" class="svt fd gw" style="--a:.74;--l:.1;fill:#6e1f2f" x="90" y="218" text-anchor="middle" font-size="15">શુભ</text>
+  <text data-l="gu" class="svt fd gw" style="--a:.76;--l:.1;fill:#6e1f2f" x="210" y="218" text-anchor="middle" font-size="15">લાભ</text>
+  <text data-l="en" class="svt fd gw" style="--a:.74;--l:.1;fill:#6e1f2f" x="90" y="218" text-anchor="middle" font-size="15">शुभ</text>
+  <text data-l="en" class="svt fd gw" style="--a:.76;--l:.1;fill:#6e1f2f" x="210" y="218" text-anchor="middle" font-size="15">लाभ</text>
   <path class="dw" pathLength="1" style="--a:.8;--l:.12;stroke:#e67e22" d="M55 125Q100 150 150 125Q200 150 245 125"/>
   <g fill="#f5a623"><circle class="fd" style="--a:.82;--l:.03" cx="55" cy="125" r="4.5"/><circle class="fd" style="--a:.835;--l:.03;fill:#e67e22" cx="78" cy="134" r="4.5"/><circle class="fd" style="--a:.85;--l:.03" cx="101" cy="137.5" r="4.5"/><circle class="fd" style="--a:.865;--l:.03;fill:#e67e22" cx="125" cy="134" r="4.5"/><circle class="fd" style="--a:.88;--l:.03" cx="150" cy="125" r="4.5"/><circle class="fd" style="--a:.895;--l:.03;fill:#e67e22" cx="175" cy="134" r="4.5"/><circle class="fd" style="--a:.91;--l:.03" cx="199" cy="137.5" r="4.5"/><circle class="fd" style="--a:.925;--l:.03;fill:#e67e22" cx="222" cy="134" r="4.5"/><circle class="fd" style="--a:.94;--l:.03" cx="245" cy="125" r="4.5"/></g>
-  <text class="svt fd gw" style="--a:.86;--l:.1;fill:#6e1f2f" x="150" y="266" text-anchor="middle" font-size="26">Griha Pravesh</text>
-  <text class="svt fd gw" style="--a:.9;--l:.08;fill:#c49a4a" x="150" y="285" text-anchor="middle" font-size="14">गृह प्रवेश</text>
+  <text data-l="gu" class="svt fd gw" style="--a:.86;--l:.1;fill:#6e1f2f" x="150" y="266" text-anchor="middle" font-size="26">ગૃહપ્રવેશ</text>
+  <text data-l="gu" class="svt fd gw" style="--a:.9;--l:.08;fill:#c49a4a" x="150" y="286" text-anchor="middle" font-size="14">સુસ્વાગતમ્</text>
+  <text data-l="en" class="svt fd gw" style="--a:.86;--l:.1;fill:#6e1f2f" x="150" y="266" text-anchor="middle" font-size="26">Griha Pravesh</text>
+  <text data-l="en" class="svt fd gw" style="--a:.9;--l:.08;fill:#c49a4a" x="150" y="285" text-anchor="middle" font-size="14">गृह प्रवेश</text>
   <g transform="translate(30 70)"><path class="fd tw" style="--a:.88;--l:.05" d="M0 -7V7M-7 0H7" stroke="#e6c978" stroke-width="1.8"/></g>
   <g transform="translate(272 82)"><path class="fd tw" style="--a:.9;--l:.05;animation-delay:-.6s" d="M0 -7V7M-7 0H7" stroke="#e6c978" stroke-width="1.8"/></g>
   <g transform="translate(22 175)"><path class="fd tw" style="--a:.92;--l:.05;animation-delay:-1.1s" d="M0 -7V7M-7 0H7" stroke="#e6c978" stroke-width="1.8"/></g>
@@ -285,24 +298,40 @@ section{padding:56px 22px;text-align:center}
   <g transform="translate(150 24)"><path class="fd tw" style="--a:.96;--l:.04" d="M0 -7V7M-7 0H7" stroke="#e6c978" stroke-width="1.8"/></g>
   </svg>
 </section>
-<div class="dv sl rv"><i></i><b>शुभ</b><svg class="ico" viewBox="-14 -14 28 28"><use href="#swa"/></svg><b>लाभ</b><i></i></div>
+<div class="dv sl rv"><i></i><b><span data-l="gu">શુભ</span><span data-l="en">शुभ</span></b><svg class="ico" viewBox="-14 -14 28 28"><use href="#swa"/></svg><b><span data-l="gu">લાભ</span><span data-l="en">लाभ</span></b><i></i></div>
 <section style="padding-bottom:90px">
   <div class="medal" style="margin:0 auto 14px">ॐ</div>
-  <h2 class="rv" style="font-size:26px;margin-bottom:10px">We can’t wait to celebrate with you</h2>
-  <p class="sm rv">With love,<br>The Tikarye family</p>
-  <a class="credit rv" target="_blank" rel="noopener" href="https://www.instagram.com/anotype.official/"><svg viewBox="0 0 24 24" fill="none" stroke="#6e1f2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#6e1f2f"/></svg>Made by @anotype.official</a>
+  <h2 class="rv" style="font-size:26px;margin-bottom:10px"><span data-l="gu">આપની સાથે આ શુભ પ્રસંગ ઉજવવા અમે આતુર છીએ</span><span data-l="en">We can’t wait to celebrate with you</span></h2>
+  <p class="sm rv"><span data-l="gu">સ્નેહસહ,<br>Tikarye પરિવાર</span><span data-l="en">With love,<br>The Tikarye family</span></p>
+  <a class="credit rv" target="_blank" rel="noopener" href="https://www.instagram.com/anotype.official/"><svg viewBox="0 0 24 24" fill="none" stroke="#6e1f2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#6e1f2f"/></svg><span data-l="gu">રચના: @anotype.official</span><span data-l="en">Made by @anotype.official</span></a>
 </section>
 </main>
 
 <script>
 (function(){
+/* language */
+var L='gu',typed=false,
+NM={gu:['Tikarye','પરિવાર'],en:['Tikarye','Family']},
+CD={gu:['દિવસ','કલાક','મિનિટ','સેકન્ડ'],en:['Days','Hrs','Min','Sec']},
+CP={gu:['સરનામું કૉપિ કરો','કૉપિ થયું ✓','દબાવી રાખી કૉપિ કરો','પ્લોટ નં. ૨૪, શ્યામ બંગલોઝ, ડિંડોલી, સુરત, ગુજરાત'],en:['Copy address','Copied ✓','Long-press to copy','Plot No. 24, Shyam Bungalows, Dindoli, Surat, Gujarat']},
+GD='૦૧૨૩૪૫૬૭૮૯';
+function D(n){n=String(n);return L==='gu'?n.replace(/\d/g,function(c){return GD[c]}):n}
+var copyBtn=document.getElementById('copy');
+function setLang(l){L=l;document.documentElement.lang=l;
+document.getElementById('lgu').setAttribute('aria-pressed',l==='gu');document.getElementById('len').setAttribute('aria-pressed',l==='en');
+if(typed){document.getElementById('n1').textContent=NM[l][0];document.getElementById('n2').textContent=NM[l][1]}
+copyBtn.textContent=CP[l][0];if(window._tick)_tick();if(window._fit)requestAnimationFrame(_fit)}
+document.getElementById('lgu').onclick=function(e){e.stopPropagation();setLang('gu')};
+document.getElementById('len').onclick=function(e){e.stopPropagation();setLang('en')};
+copyBtn.textContent=CP.gu[0];
+
 var gate=document.getElementById('gate'),opened=false;
 function petals(){for(var i=0;i<22;i++){var p=document.createElement('div');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.animationDuration=(3+Math.random()*3)+'s';p.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(p);setTimeout(function(q){q.remove()},8000,p)}}
-function type(el,t,cb){var i=0;(function s(){el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(s,110);else if(cb)cb()})()}
+function type(el,t,cb){var a=Array.from(t),i=0;(function s(){el.textContent=a.slice(0,++i).join('');if(i<a.length)setTimeout(s,110);else if(cb)cb()})()}
 gate.addEventListener('click',function(){
   if(opened)return;opened=true;gate.classList.add('open');petals();
   setTimeout(function(){gate.classList.add('done');document.body.classList.remove('lock');
-    type(document.getElementById('n1'),'Tikarye',function(){type(document.getElementById('n2'),'Family')})},2200);
+    type(document.getElementById('n1'),NM[L][0],function(){type(document.getElementById('n2'),NM[L][1],function(){typed=true;setLang(L)})})},2200);
   setTimeout(function(){gate.style.display='none'},3400);
 });
 /* bokeh */
@@ -313,25 +342,29 @@ document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
 /* tassel */
 var paper=document.getElementById('paper'),t=document.getElementById('tassel'),H=210,done=false,y0=0,drag=false;
 function set(p){paper.style.height=(H*p)+'px';t.style.transform='translateY('+(H*p)+'px)'}
-function finish(){if(done)return;done=true;t.style.transition='transform .8s ease';paper.style.transition='height .8s ease';set(1);document.getElementById('finger').style.display='none';document.getElementById('drag').textContent='';petals()}
+function finish(){if(done)return;done=true;t.style.transition='transform .8s ease';paper.style.transition='height .8s ease';set(1);document.getElementById('finger').style.display='none';document.getElementById('drag').style.visibility='hidden';petals()}
 t.addEventListener('pointerdown',function(e){drag=true;y0=e.clientY;t.style.transition='none';paper.style.transition='none';t.setPointerCapture(e.pointerId)});
 t.addEventListener('pointermove',function(e){if(!drag||done)return;var p=Math.max(0,Math.min(1,(e.clientY-y0)/H));set(p);if(p>.85)finish()});
 t.addEventListener('pointerup',function(e){drag=false;if(!done){if(Math.abs(e.clientY-y0)<6||parseFloat(paper.style.height)>H*.4)finish();else{t.style.transition='transform .4s';paper.style.transition='height .4s';set(0)}}});
 /* countdown */
 var tgt=new Date(2026,11,17,9,0,0).getTime(),cd=document.getElementById('cd');
-function tick(){var d=Math.max(0,tgt-Date.now()),s=Math.floor(d/1000);
-cd.innerHTML=[['Days',Math.floor(s/86400)],['Hrs',Math.floor(s%86400/3600)],['Min',Math.floor(s%3600/60)],['Sec',s%60]].map(function(a){return'<div><b>'+a[1]+'</b><span>'+a[0]+'</span></div>'}).join('')}
-tick();setInterval(tick,1000);
+function tick(){var d=Math.max(0,tgt-Date.now()),s=Math.floor(d/1000),lb=CD[L];
+cd.innerHTML=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(function(v,i){return'<div><b>'+D(v)+'</b><span>'+lb[i]+'</span></div>'}).join('')}
+window._tick=tick;tick();setInterval(tick,1000);
 /* carousel */
 var car=document.getElementById('car'),cards=car.children,dots=document.querySelectorAll('#dots u');
 function act(){var c=car.scrollLeft+car.clientWidth/2,best=0,bd=1e9;for(var i=0;i<cards.length;i++){var m=cards[i].offsetLeft+cards[i].offsetWidth/2,d=Math.abs(m-c);if(d<bd){bd=d;best=i}}
-for(i=0;i<cards.length;i++){cards[i].classList.toggle('act',i===best);dots[i].classList.toggle('on',i===best)}}
-car.addEventListener('scroll',function(){requestAnimationFrame(act)},{passive:true});act();
-/* carousel fx */
+for(i=0;i<cards.length;i++){dots[i].classList.toggle('on',i===best)}}
+car.addEventListener('scroll',function(){requestAnimationFrame(act)},{passive:true});
 var ccur=function(){var c=car.scrollLeft+car.clientWidth/2,b=0,bd=1e9;for(var i=0;i<cards.length;i++){var d=Math.abs(cards[i].offsetLeft+cards[i].offsetWidth/2-c);if(d<bd){bd=d;b=i}}return b};
 function go(i){i=(i+cards.length)%cards.length;car.scrollTo({left:cards[i].offsetLeft+cards[i].offsetWidth/2-car.clientWidth/2,behavior:'smooth'})}
 function cfx(){var c=car.scrollLeft+car.clientWidth/2;for(var i=0;i<cards.length;i++){var w=cards[i].offsetWidth,d=(cards[i].offsetLeft+w/2-c)/w,a=Math.min(Math.abs(d),1.5);cards[i].style.transform='rotateY('+(-d*30).toFixed(1)+'deg) scale('+(1-a*.1).toFixed(3)+')';cards[i].style.opacity=(1-a*.35).toFixed(2)}}
-car.addEventListener('scroll',function(){requestAnimationFrame(cfx)},{passive:true});addEventListener('resize',cfx);cfx();
+/* keep the carousel exactly as wide as the visible page (no scrollbar offset) so the active card sits dead centre */
+function fit(){var cur=ccur(),p=car.parentNode,cs=getComputedStyle(p),left=p.getBoundingClientRect().left+parseFloat(cs.paddingLeft);
+car.style.width=document.documentElement.clientWidth+'px';car.style.marginLeft=(-left)+'px';
+car.scrollLeft=cards[cur].offsetLeft+cards[cur].offsetWidth/2-car.clientWidth/2;cfx();act()}
+window._fit=fit;
+car.addEventListener('scroll',function(){requestAnimationFrame(cfx)},{passive:true});addEventListener('resize',fit);fit();
 var dn=false,sx=0,sl=0,hold=0,vis=false;
 car.addEventListener('pointerdown',function(e){hold=Date.now();if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=car.scrollLeft;car.classList.add('drag')});
 addEventListener('pointermove',function(e){if(dn)car.scrollLeft=sl-(e.clientX-sx)});
@@ -353,7 +386,7 @@ function ease(t){var dt=Math.min(64,(t-lt)||16),k=1-Math.exp(-dt/280),mv=false;l
 var secs=document.querySelectorAll('section'),bgEl=document.getElementById('bg'),pg=document.getElementById('pg'),tk=false,
 ms=document.getElementById('msvg'),rt=document.getElementById('rt2'),RL=rt.getTotalLength(),cdot=document.getElementById('cdot'),pin=document.getElementById('pin'),rip=document.getElementById('rip');
 rt.style.strokeDasharray=RL;rt.style.strokeDashoffset=RL;
-secs.forEach(function(s,i){s.querySelectorAll('h2').forEach(function(h){h.classList.add(i%2?'pl':'pr')})});
+secs.forEach(function(s,i){s.querySelectorAll('h2').forEach(function(h){if(!h.closest('.wine'))h.classList.add(i%2?'pl':'pr')})});
 function upd(){tk=false;var vh=innerHeight,sy=window.pageYOffset,mx=document.documentElement.scrollHeight-vh;
 pg.style.setProperty('--pg',mx>0?(sy/mx).toFixed(4):0);bgEl.style.setProperty('--sy',sy);
 secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;var o=Math.max(-1,Math.min(1,((r.top+r.height/2)-vh/2)/vh));s.style.setProperty('--o',o.toFixed(3));s.style.setProperty('--ao',Math.abs(o).toFixed(3))});
@@ -372,9 +405,9 @@ addEventListener('scroll',function(){if(!run){tg=cur=window.pageYOffset}},{passi
 addEventListener('resize',function(){tg=Math.min(tg,mx())});
 })();
 /* copy */
-document.getElementById('copy').addEventListener('click',function(){var b=this,a='Plot No. 24, Shyam Bungalows, Dindoli, Surat, Gujarat';
-try{navigator.clipboard.writeText(a).then(function(){b.textContent='Copied ✓'})}catch(e){b.textContent='Long-press to copy'}
-setTimeout(function(){b.textContent='Copy address'},2000)});
+copyBtn.addEventListener('click',function(){var b=this,c=CP[L];
+try{navigator.clipboard.writeText(c[3]).then(function(){b.textContent=CP[L][1]})}catch(e){b.textContent=c[2]}
+setTimeout(function(){b.textContent=CP[L][0]},2000)});
 })();
 </script>
 </body>
